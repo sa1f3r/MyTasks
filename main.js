@@ -59,6 +59,13 @@ const NOTION_ICONS = {
     list: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="tt-notion-icon"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>'
 };
 
+// Фирменная иконка плагина: кристалл с галочкой, выходящей через грань.
+// Нарисована в сетке 24×24 (как Lucide) и масштабирована под viewBox 0 0 100 100,
+// которого требует obsidian.addIcon. stroke-width не задан намеренно: он наследуется
+// от темы (--icon-stroke), поэтому толщина совпадает с остальными иконками панели.
+const PLUGIN_ICON_ID = 'my-tasks';
+const PLUGIN_ICON_SVG = '<g transform="scale(4.1667)" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M19.23 9.33L20.49 10.59Q21.90 12.00 20.49 13.41L13.41 20.49Q12.00 21.90 10.59 20.49L3.51 13.41Q2.10 12.00 3.51 10.59L10.59 3.51Q12.00 2.10 13.41 3.51L15.98 6.08"/><path d="m8.5 12 2.5 2.5 8.5-8.75"/></g>';
+
 function renderIcon(iconName) {
     return NOTION_ICONS[iconName] || '';
 }
@@ -848,7 +855,7 @@ class TaskTrackerView extends obsidian.ItemView {
 
     getViewType() { return 'custom-task-tracker-view'; }
     getDisplayText() { return 'Task Tracker'; }
-    getIcon() { return 'kanban'; }
+    getIcon() { return PLUGIN_ICON_ID; }
 
     getHiddenLevelsForCurrentProject() {
         if (!this.plugin.settings.projectHiddenLevels) {
@@ -3024,12 +3031,14 @@ class TaskTrackerPlugin extends obsidian.Plugin {
     async onload() {
         await this.loadSettings();
 
+        obsidian.addIcon(PLUGIN_ICON_ID, PLUGIN_ICON_SVG);
+
         this.registerView(
             'custom-task-tracker-view',
             (leaf) => new TaskTrackerView(leaf, this)
         );
 
-        this.addRibbonIcon('check-square', 'Custom Task Tracker', () => {
+        this.addRibbonIcon(PLUGIN_ICON_ID, 'Custom Task Tracker', () => {
             this.activateView();
         });
 
