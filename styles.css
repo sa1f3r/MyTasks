@@ -49,6 +49,11 @@
     flex-shrink: 0;
 }
 
+.tt-title-icon .svg-icon {
+    width: 18px;
+    height: 18px;
+}
+
 /* Кнопки массового сворачивания/разворачивания сабтасков */
 .tt-subtask-controls {
     display: flex;

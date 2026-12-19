@@ -854,7 +854,7 @@ class TaskTrackerView extends obsidian.ItemView {
     }
 
     getViewType() { return 'custom-task-tracker-view'; }
-    getDisplayText() { return 'Task Tracker'; }
+    getDisplayText() { return 'My Tasks'; }
     getIcon() { return PLUGIN_ICON_ID; }
 
     getHiddenLevelsForCurrentProject() {
@@ -1276,7 +1276,8 @@ class TaskTrackerView extends obsidian.ItemView {
 
         const header = container.createDiv({ cls: 'task-tracker-header' });
         const titleEl = header.createEl('h3');
-        titleEl.innerHTML = `${renderIcon('target')} Task Hub`;
+        obsidian.setIcon(titleEl.createSpan({ cls: 'tt-notion-icon tt-title-icon' }), PLUGIN_ICON_ID);
+        titleEl.createSpan({ text: 'My Tasks' });
 
         const controls = header.createDiv({ cls: 'task-tracker-controls' });
 
@@ -2863,7 +2864,7 @@ class TaskTrackerSettingTab extends obsidian.PluginSettingTab {
     display() {
         const { containerEl } = this;
         containerEl.empty();
-        containerEl.createEl('h2', { text: 'Настройки Task Tracker' });
+        containerEl.createEl('h2', { text: 'Настройки My Tasks' });
 
         new obsidian.Setting(containerEl)
             .setName('Мастер-файл заметок')
@@ -3038,13 +3039,13 @@ class TaskTrackerPlugin extends obsidian.Plugin {
             (leaf) => new TaskTrackerView(leaf, this)
         );
 
-        this.addRibbonIcon(PLUGIN_ICON_ID, 'Custom Task Tracker', () => {
+        this.addRibbonIcon(PLUGIN_ICON_ID, 'My Tasks', () => {
             this.activateView();
         });
 
         this.addCommand({
             id: 'open-task-tracker',
-            name: 'Открыть плагин трекера задач',
+            name: 'Открыть My Tasks',
             callback: () => this.activateView()
         });
 
